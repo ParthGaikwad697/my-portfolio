@@ -1,0 +1,233 @@
+@import 'tailwindcss';
+
+:root,
+[data-theme='dark'] {
+  --theme-ink: #0b1220;
+  --theme-ink-soft: #101928;
+  --theme-panel: #121a2b;
+  --theme-line: #243049;
+  --theme-fog: #94a3b8;
+  --theme-paper: #e8eef8;
+  --theme-copper: #ff5a1f;
+  --theme-mint: #2dd4bf;
+  --liquid-blend: screen;
+  --hero-glow:
+    radial-gradient(ellipse 70% 55% at 78% 20%, rgba(255, 90, 31, 0.22), transparent 52%),
+    radial-gradient(ellipse 45% 40% at 70% 75%, rgba(255, 90, 31, 0.12), transparent 50%),
+    radial-gradient(ellipse 55% 45% at 12% 78%, rgba(45, 212, 191, 0.1), transparent 48%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(80, 120, 255, 0.1), transparent 55%),
+    linear-gradient(165deg, #070b16 0%, #0b1220 45%, #101928 100%);
+  --section-glow:
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(255, 90, 31, 0.08), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 5% 90%, rgba(45, 212, 191, 0.06), transparent 48%);
+  --scene-bg: #070b16;
+}
+
+[data-theme='light'] {
+  --theme-ink: #f4f6fa;
+  --theme-ink-soft: #e8ecf3;
+  --theme-panel: #ffffff;
+  --theme-line: #d5dbe6;
+  --theme-fog: #5b6575;
+  --theme-paper: #111827;
+  --theme-copper: #e84e14;
+  --theme-mint: #0f9d8a;
+  --liquid-blend: multiply;
+  --hero-glow:
+    radial-gradient(ellipse 70% 55% at 78% 20%, rgba(232, 78, 20, 0.14), transparent 52%),
+    radial-gradient(ellipse 45% 40% at 70% 75%, rgba(232, 78, 20, 0.08), transparent 50%),
+    radial-gradient(ellipse 55% 45% at 12% 78%, rgba(15, 157, 138, 0.1), transparent 48%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(37, 99, 235, 0.08), transparent 55%),
+    linear-gradient(165deg, #f8fafc 0%, #f1f4f9 45%, #e8edf5 100%);
+  --section-glow:
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(232, 78, 20, 0.06), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 5% 90%, rgba(15, 157, 138, 0.05), transparent 48%);
+  --scene-bg: #e8edf5;
+}
+
+[data-theme='ocean'] {
+  --theme-ink: #062a35;
+  --theme-ink-soft: #0a3542;
+  --theme-panel: #0d3d4c;
+  --theme-line: #1f5a6b;
+  --theme-fog: #8fb9c4;
+  --theme-paper: #e7f6f8;
+  --theme-copper: #2dd4bf;
+  --theme-mint: #38bdf8;
+  --liquid-blend: screen;
+  --hero-glow:
+    radial-gradient(ellipse 70% 55% at 78% 20%, rgba(45, 212, 191, 0.2), transparent 52%),
+    radial-gradient(ellipse 45% 40% at 70% 75%, rgba(56, 189, 248, 0.14), transparent 50%),
+    radial-gradient(ellipse 55% 45% at 12% 78%, rgba(20, 184, 166, 0.12), transparent 48%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(14, 116, 144, 0.16), transparent 55%),
+    linear-gradient(165deg, #041f28 0%, #062a35 45%, #0a3542 100%);
+  --section-glow:
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(45, 212, 191, 0.1), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 5% 90%, rgba(56, 189, 248, 0.08), transparent 48%);
+  --scene-bg: #041f28;
+}
+
+[data-theme='ember'] {
+  --theme-ink: #1a100c;
+  --theme-ink-soft: #221610;
+  --theme-panel: #2a1b14;
+  --theme-line: #4a3226;
+  --theme-fog: #c4a794;
+  --theme-paper: #fff1e8;
+  --theme-copper: #ff6b2c;
+  --theme-mint: #fbbf24;
+  --liquid-blend: screen;
+  --hero-glow:
+    radial-gradient(ellipse 70% 55% at 78% 20%, rgba(255, 107, 44, 0.26), transparent 52%),
+    radial-gradient(ellipse 45% 40% at 70% 75%, rgba(251, 191, 36, 0.12), transparent 50%),
+    radial-gradient(ellipse 55% 45% at 12% 78%, rgba(255, 90, 31, 0.14), transparent 48%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(180, 60, 20, 0.16), transparent 55%),
+    linear-gradient(165deg, #140c09 0%, #1a100c 45%, #221610 100%);
+  --section-glow:
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(255, 107, 44, 0.12), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 5% 90%, rgba(251, 191, 36, 0.08), transparent 48%);
+  --scene-bg: #140c09;
+}
+
+@theme {
+  --color-ink: var(--theme-ink);
+  --color-ink-soft: var(--theme-ink-soft);
+  --color-panel: var(--theme-panel);
+  --color-line: var(--theme-line);
+  --color-fog: var(--theme-fog);
+  --color-paper: var(--theme-paper);
+  --color-copper: var(--theme-copper);
+  --color-mint: var(--theme-mint);
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--theme-ink);
+    color: var(--theme-paper);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background: var(--theme-copper);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-copper);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .perspective-scene {
+    perspective: 1100px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .hero-glow {
+    background: var(--hero-glow);
+  }
+
+  .section-glow {
+    background: var(--section-glow);
+  }
+
+  .dust-grain {
+    top: 110%;
+    animation-name: dust-rise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .star-twinkle {
+    animation-name: star-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .holo-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .holo-stage canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .holo-accent-orb {
+    position: absolute;
+    inset: 12%;
+    border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--theme-mint) 55%, white), transparent 62%);
+    opacity: 0.2;
+    filter: blur(12px);
+  }
+}
+
+@keyframes dust-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--dust-x, 12px), -120vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dust-grain,
+  .star-twinkle {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
